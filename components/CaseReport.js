@@ -175,7 +175,9 @@ export default function CaseReport({ record }) {
                 <div className="section-head">
                   <h2>What the model noticed</h2>
                   <span className="count-label">
-                    {record.ai?.available ? `${(record.ai.notes || []).length} notes, does not change the score` : 'not in this report'}
+                    {record.ai?.available
+                      ? `${(record.ai.notes || []).length} ${(record.ai.notes || []).length === 1 ? 'note' : 'notes'}, does not change the score`
+                      : 'not in this report'}
                   </span>
                 </div>
                 {record.ai?.available ? (
@@ -196,7 +198,10 @@ export default function CaseReport({ record }) {
                         </article>
                       ))
                     ) : (
-                      <div className="notice">The model had nothing to add beyond what the rules already found.</div>
+                      <div className="notice">
+                        The model read the message and had nothing to add: no observation of its own beyond the lines
+                        above. That is a normal result, not a missing check.
+                      </div>
                     )}
                   </>
                 ) : (

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { isBrowserStore, loadCases, saveCaseLocal } from '../lib/client-store';
 
 export default function RerunButton({ text, company, website, kind }) {
   const router = useRouter();
@@ -15,10 +16,17 @@ export default function RerunButton({ text, company, website, kind }) {
       const res = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text, company, website, kind }),
+        body: JSON.stringify({
+          text,
+          company,
+          website,
+          kind,
+          existing: isBrowserStore ? loadCases().slice(0, 40) : undefined,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'The check failed.');
+      if (isBrowserStore && data.record) saveCaseLocal(data.record);
       router.push(`/case/${data.id}`);
     } catch (err) {
       setError(err.message);

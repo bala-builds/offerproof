@@ -133,7 +133,7 @@ export default function SubmitForm() {
           company,
           website: mode === 'link' ? url : website,
           kind: mode === 'screenshot' ? 'screenshot' : mode === 'pdf' ? 'pdf' : mode === 'link' ? 'link' : 'text',
-          existing: isBrowserStore ? loadCases().filter((c) => !c.isSample).slice(0, 40) : undefined,
+          existing: isBrowserStore ? loadCases().slice(0, 40) : undefined,
         }),
       });
       const data = await res.json();
