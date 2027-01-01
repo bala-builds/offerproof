@@ -1,0 +1,32 @@
+import puppeteer from 'puppeteer-core';
+const BASE = 'http://localhost:3000';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 2 });
+// Telugu OCR
+await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+await page.click('.tabs .tab:nth-child(2)');
+await new Promise((r) => setTimeout(r, 400));
+const input = await page.$('input[type=file]');
+await input.uploadFile('/downloads/offerproof-ocr-test.png');
+await page.waitForFunction(() => { const ta = document.querySelector('textarea'); return ta && ta.value.trim().length > 25; }, { timeout: 110000, polling: 500 });
+await page.click('.form-actions .button');
+await page.waitForFunction(() => location.pathname.startsWith('/case/'), { timeout: 90000 });
+await new Promise((r) => setTimeout(r, 700));
+console.log('TELUGU url', page.url());
+console.log('TELUGU score', await page.$eval('.instrument .readout', (e) => e.textContent.replace(/\s+/g, ' ').trim()));
+console.log('TELUGU counts', await page.$$eval('.instrument .count', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim())));
+await page.screenshot({ path: '/downloads/op-fix-telugu.png' });
+// Zoho link, second time (an earlier Zoho case exists)
+await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+await page.click('.tabs .tab:nth-child(4)');
+await new Promise((r) => setTimeout(r, 400));
+await page.type('input[type=url]', 'https://www.zoho.com/careers/', { delay: 1 });
+await page.click('.form-actions .button');
+await page.waitForFunction(() => location.pathname.startsWith('/case/'), { timeout: 110000 });
+await new Promise((r) => setTimeout(r, 700));
+console.log('ZOHO url', page.url());
+console.log('ZOHO score', await page.$eval('.instrument .readout', (e) => e.textContent.replace(/\s+/g, ' ').trim()));
+console.log('ZOHO findings', JSON.stringify(await page.$$eval('.finding', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').slice(0, 110))), null, 1));
+await page.screenshot({ path: '/downloads/op-fix-zoho.png' });
+await browser.close();

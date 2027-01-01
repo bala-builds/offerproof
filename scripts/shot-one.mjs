@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const id = process.argv[2];
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 1000 });
+await page.goto('http://localhost:3000/case/' + id, { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 500));
+await page.screenshot({ path: '/downloads/op-insufficient.png', fullPage: true });
+console.log(await page.$eval('.verdict h1', (e) => e.textContent));
+await browser.close();

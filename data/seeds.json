@@ -1,0 +1,785 @@
+[
+  {
+    "id": "OP-SMPL1",
+    "createdAt": "2026-12-18T11:20:00+05:30",
+    "isSample": true,
+    "kind": "text",
+    "text": "From: Nexora Technologies <hr.nexora.tech@gmail.com>\nSubject: Internship Offer Letter - Web Development Intern (Selected)\n\nDear Candidate,\n\nCongratulations! You have been selected for the Web Development Intern position at Nexora Technologies Pvt Ltd.\nStipend: Rs 25,000 per month. Duration: 3 months. Work from home.\n\nTo confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is fully refundable after joining.\nSend a photo of your Aadhaar card and PAN card along with the payment screenshot.\nIf payment is not received within 10 minutes, your seat will be released to the next candidate.\n\nRegards,\nRavi Kumar\nHR Manager, Nexora Technologies\nWebsite: https://nexora-careers.in",
+    "input": {
+      "company": "Nexora Technologies",
+      "website": "https://nexora-careers.in"
+    },
+    "extracted": {
+      "company": "Nexora Technologies",
+      "companySource": "provided",
+      "recruiterEmail": "hr.nexora.tech@gmail.com",
+      "emails": [
+        "hr.nexora.tech@gmail.com"
+      ],
+      "upiIds": [
+        "nexora.hr@ybl"
+      ],
+      "phones": [],
+      "urls": [
+        "https://nexora-careers.in"
+      ],
+      "website": "https://nexora-careers.in",
+      "role": "Web Development Intern",
+      "stipend": {
+        "amount": 25000,
+        "label": "₹25,000 per month"
+      },
+      "deadline": {
+        "text": "within 10 minutes",
+        "minutes": 10
+      },
+      "payment": {
+        "mentionsFee": true,
+        "feeNegated": false,
+        "conditional": [
+          "To confirm your seat",
+          "seat will be released"
+        ],
+        "refundable": true,
+        "amounts": [
+          {
+            "value": 25000,
+            "raw": "Rs 25,000"
+          },
+          {
+            "value": 999,
+            "raw": "Rs 999"
+          }
+        ],
+        "upiIds": [
+          "nexora.hr@ybl"
+        ],
+        "feeTerms": [
+          "registration fee"
+        ],
+        "feeEvidence": "…ome. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "negationEvidence": ""
+      },
+      "sensitive": [
+        {
+          "id": "aadhaar",
+          "label": "Aadhaar details",
+          "weight": 3,
+          "term": "Aadhaar",
+          "context": "…fundable after joining. Send a photo of your Aadhaar card and PAN card along with the payment scr…"
+        },
+        {
+          "id": "pan",
+          "label": "PAN details",
+          "weight": 3,
+          "term": "PAN card",
+          "context": "…ining. Send a photo of your Aadhaar card and PAN card along with the payment screenshot. If paymen…"
+        }
+      ],
+      "urgency": [
+        {
+          "term": "within 10 minutes",
+          "context": "…pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is f…"
+        },
+        {
+          "term": "within 10 minutes",
+          "context": "…yment screenshot. If payment is not received within 10 minutes, your seat will be released to the next cand…"
+        }
+      ],
+      "threats": [
+        {
+          "term": "seat will be released",
+          "context": "…ment is not received within 10 minutes, your seat will be released to the next candidate. Regards, Ravi Kumar…"
+        }
+      ],
+      "identifiers": {
+        "cin": [],
+        "gstin": []
+      },
+      "languages": [
+        "English"
+      ],
+      "textLength": 743,
+      "hasOfferStructure": true,
+      "freeMail": true
+    },
+    "checks": {
+      "site": {
+        "url": "https://nexora-careers.in",
+        "host": "nexora-careers.in",
+        "ok": false,
+        "status": null,
+        "title": "",
+        "redirected": false,
+        "error": "the domain name does not exist",
+        "domain": {
+          "domain": "nexora-careers.in",
+          "ageDays": null,
+          "registeredAt": null,
+          "registrar": "",
+          "mx": false,
+          "rdapStatus": "http-404"
+        }
+      },
+      "email": {
+        "domain": "gmail.com",
+        "matchesCompany": false,
+        "lookalike": false,
+        "mx": true,
+        "ageDays": 11464
+      },
+      "careers": {
+        "links": [],
+        "roleCheck": null,
+        "fromSubmitted": false,
+        "page": null
+      },
+      "cin": null,
+      "gstin": null
+    },
+    "findings": [
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "registry",
+        "id": "company_registry",
+        "group": "Company",
+        "state": "could_not_check",
+        "label": "Company registration",
+        "detail": "No free company-registry (MCA) lookup is available to this build, so the registration is not confirmed either way. If the offer shows a CIN or GSTIN, check the number on mca.gov.in or gst.gov.in before you pay anything."
+      },
+      {
+        "weight": 2,
+        "evidence": "",
+        "source": "website",
+        "id": "website_down",
+        "group": "Website",
+        "state": "warning",
+        "label": "Submitted website did not load",
+        "detail": "https://nexora-careers.in could not be opened: the domain name does not exist. A hiring site that does not resolve is a warning sign, though a real company can also have a broken site."
+      },
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "domain registry",
+        "id": "domain_age_unknown",
+        "group": "Website",
+        "state": "could_not_check",
+        "label": "Domain age",
+        "detail": "The domain registry did not return registration data for nexora-careers.in, so its age is unknown."
+      },
+      {
+        "weight": 3,
+        "evidence": "hr.nexora.tech@gmail.com",
+        "source": "email",
+        "id": "free_mail",
+        "group": "Recruiter",
+        "state": "warning",
+        "label": "Recruiter writes from a free email service",
+        "detail": "hr.nexora.tech@gmail.com is a personal mailbox on gmail.com. Anyone can create a Gmail address in a company’s name; a real HR team writes from the company’s own domain."
+      },
+      {
+        "weight": 3,
+        "evidence": "…ome. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "source": "message",
+        "id": "fee_conditional",
+        "group": "Payment",
+        "state": "warning",
+        "label": "Payment is a condition of selection",
+        "detail": "The message ties money to keeping the seat (“To confirm your seat”). Legitimate employers do not make an offer depend on a payment."
+      },
+      {
+        "weight": 2,
+        "evidence": "…ome. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "source": "message",
+        "id": "fee_refundable",
+        "group": "Payment",
+        "state": "warning",
+        "label": "The fee is described as refundable",
+        "detail": "“Refundable” is the most common way a fake offer makes a payment sound safe. Money sent before joining is usually gone; there is no enforceable refund."
+      },
+      {
+        "weight": 3,
+        "evidence": "nexora.hr@ybl",
+        "source": "message",
+        "id": "personal_upi",
+        "group": "Payment",
+        "state": "warning",
+        "label": "Payment goes to a UPI ID, not a company account",
+        "detail": "The money is asked for on the UPI handle nexora.hr@ybl. A UPI handle belongs to a person, and it is the hardest payment to reverse. Companies collect fees, if at all, into a current account in the company’s name."
+      },
+      {
+        "weight": 3,
+        "evidence": "…pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is f…",
+        "source": "message",
+        "id": "urgency",
+        "group": "Pressure",
+        "state": "warning",
+        "label": "A deadline of 10 minutes",
+        "detail": "The message gives the student minutes to decide and pay. Real recruiters give days, and a genuine offer does not expire while you think."
+      },
+      {
+        "weight": 2,
+        "evidence": "…ment is not received within 10 minutes, your seat will be released to the next candidate. Regards, Ravi Kumar…",
+        "source": "message",
+        "id": "threat",
+        "group": "Pressure",
+        "state": "warning",
+        "label": "Loss of the seat is used as a threat",
+        "detail": "The message warns that the seat or offer will be taken away. That threat exists to make paying feel urgent."
+      },
+      {
+        "weight": 3,
+        "evidence": "…fundable after joining. Send a photo of your Aadhaar card and PAN card along with the payment scr…",
+        "source": "message",
+        "id": "sensitive_aadhaar",
+        "group": "Personal data",
+        "state": "warning",
+        "label": "Aadhaar details requested",
+        "detail": "The message asks for aadhaar details before any verified hiring step. Identity documents are the raw material for loans and accounts opened in the student’s name."
+      },
+      {
+        "weight": 3,
+        "evidence": "…ining. Send a photo of your Aadhaar card and PAN card along with the payment screenshot. If paymen…",
+        "source": "message",
+        "id": "sensitive_pan",
+        "group": "Personal data",
+        "state": "warning",
+        "label": "PAN details requested",
+        "detail": "The message asks for pan details before any verified hiring step. Identity documents are the raw material for loans and accounts opened in the student’s name."
+      }
+    ],
+    "related": [],
+    "score": 24,
+    "level": "high",
+    "counts": {
+      "verified": 0,
+      "warnings": 9,
+      "unknown": 2
+    },
+    "languages": [
+      "English"
+    ],
+    "ai": {
+      "available": false,
+      "model": "",
+      "reason": "sample",
+      "filled": [],
+      "notes": []
+    }
+  },
+  {
+    "id": "OP-SMPL2",
+    "createdAt": "2026-12-21T18:05:00+05:30",
+    "isSample": true,
+    "kind": "text",
+    "text": "OFFER LETTER - BrightPath Infotech Solutions\nRole: Data Entry Intern\nStipend: Rs 18,000 per month\n\nDear Candidate,\nYou have been selected for the Data Entry Intern position at BrightPath Infotech Solutions.\nTo confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is fully refundable after joining.\nSend a photo of your Aadhaar card and PAN card along with the payment screenshot.\nIf payment is not received within 10 minutes, your seat will be released to the next candidate.\n\nRegards,\nSneha Reddy\nHR Executive, BrightPath Infotech\nContact: +91 90123 45678",
+    "input": {
+      "company": "BrightPath Infotech Solutions",
+      "website": ""
+    },
+    "extracted": {
+      "company": "BrightPath Infotech Solutions",
+      "companySource": "provided",
+      "recruiterEmail": "",
+      "emails": [],
+      "upiIds": [
+        "nexora.hr@ybl"
+      ],
+      "phones": [
+        "+919012345678"
+      ],
+      "urls": [],
+      "website": "",
+      "role": "Data Entry Intern",
+      "stipend": {
+        "amount": 18000,
+        "label": "₹18,000 per month"
+      },
+      "deadline": {
+        "text": "within 10 minutes",
+        "minutes": 10
+      },
+      "payment": {
+        "mentionsFee": true,
+        "feeNegated": false,
+        "conditional": [
+          "To confirm your seat",
+          "seat will be released"
+        ],
+        "refundable": true,
+        "amounts": [
+          {
+            "value": 18000,
+            "raw": "Rs 18,000"
+          },
+          {
+            "value": 999,
+            "raw": "Rs 999"
+          }
+        ],
+        "upiIds": [
+          "nexora.hr@ybl"
+        ],
+        "feeTerms": [
+          "registration fee"
+        ],
+        "feeEvidence": "…ions. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "negationEvidence": ""
+      },
+      "sensitive": [
+        {
+          "id": "aadhaar",
+          "label": "Aadhaar details",
+          "weight": 3,
+          "term": "Aadhaar",
+          "context": "…fundable after joining. Send a photo of your Aadhaar card and PAN card along with the payment scr…"
+        },
+        {
+          "id": "pan",
+          "label": "PAN details",
+          "weight": 3,
+          "term": "PAN card",
+          "context": "…ining. Send a photo of your Aadhaar card and PAN card along with the payment screenshot. If paymen…"
+        }
+      ],
+      "urgency": [
+        {
+          "term": "within 10 minutes",
+          "context": "…pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is f…"
+        },
+        {
+          "term": "within 10 minutes",
+          "context": "…yment screenshot. If payment is not received within 10 minutes, your seat will be released to the next cand…"
+        }
+      ],
+      "threats": [
+        {
+          "term": "seat will be released",
+          "context": "…ment is not received within 10 minutes, your seat will be released to the next candidate. Regards, Sneha Reddy…"
+        }
+      ],
+      "identifiers": {
+        "cin": [],
+        "gstin": []
+      },
+      "languages": [
+        "English"
+      ],
+      "textLength": 624,
+      "hasOfferStructure": true,
+      "freeMail": false
+    },
+    "checks": {
+      "site": null,
+      "email": {
+        "domain": "",
+        "matchesCompany": null,
+        "lookalike": false,
+        "mx": null,
+        "ageDays": null
+      },
+      "careers": {
+        "links": [],
+        "roleCheck": null,
+        "fromSubmitted": false,
+        "page": null
+      },
+      "cin": null,
+      "gstin": null
+    },
+    "findings": [
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "registry",
+        "id": "company_registry",
+        "group": "Company",
+        "state": "could_not_check",
+        "label": "Company registration",
+        "detail": "No free company-registry (MCA) lookup is available to this build, so the registration is not confirmed either way. If the offer shows a CIN or GSTIN, check the number on mca.gov.in or gst.gov.in before you pay anything."
+      },
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "message",
+        "id": "no_website",
+        "group": "Website",
+        "state": "could_not_check",
+        "label": "Company website",
+        "detail": "No website was submitted and none appeared in the message, so the site could not be compared with the company."
+      },
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "message",
+        "id": "no_recruiter_email",
+        "group": "Recruiter",
+        "state": "could_not_check",
+        "label": "Recruiter email",
+        "detail": "No recruiter email was in the submission. Ask for it and run the check again: a real recruiter replies from the company’s domain."
+      },
+      {
+        "weight": 3,
+        "evidence": "…ions. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "source": "message",
+        "id": "fee_conditional",
+        "group": "Payment",
+        "state": "warning",
+        "label": "Payment is a condition of selection",
+        "detail": "The message ties money to keeping the seat (“To confirm your seat”). Legitimate employers do not make an offer depend on a payment."
+      },
+      {
+        "weight": 2,
+        "evidence": "…ions. To confirm your seat, pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID ne…",
+        "source": "message",
+        "id": "fee_refundable",
+        "group": "Payment",
+        "state": "warning",
+        "label": "The fee is described as refundable",
+        "detail": "“Refundable” is the most common way a fake offer makes a payment sound safe. Money sent before joining is usually gone; there is no enforceable refund."
+      },
+      {
+        "weight": 3,
+        "evidence": "nexora.hr@ybl",
+        "source": "message",
+        "id": "personal_upi",
+        "group": "Payment",
+        "state": "warning",
+        "label": "Payment goes to a UPI ID, not a company account",
+        "detail": "The money is asked for on the UPI handle nexora.hr@ybl. A UPI handle belongs to a person, and it is the hardest payment to reverse. Companies collect fees, if at all, into a current account in the company’s name."
+      },
+      {
+        "weight": 3,
+        "evidence": "…pay a refundable registration fee of Rs 999 within 10 minutes to the UPI ID nexora.hr@ybl. The amount is f…",
+        "source": "message",
+        "id": "urgency",
+        "group": "Pressure",
+        "state": "warning",
+        "label": "A deadline of 10 minutes",
+        "detail": "The message gives the student minutes to decide and pay. Real recruiters give days, and a genuine offer does not expire while you think."
+      },
+      {
+        "weight": 2,
+        "evidence": "…ment is not received within 10 minutes, your seat will be released to the next candidate. Regards, Sneha Reddy…",
+        "source": "message",
+        "id": "threat",
+        "group": "Pressure",
+        "state": "warning",
+        "label": "Loss of the seat is used as a threat",
+        "detail": "The message warns that the seat or offer will be taken away. That threat exists to make paying feel urgent."
+      },
+      {
+        "weight": 3,
+        "evidence": "…fundable after joining. Send a photo of your Aadhaar card and PAN card along with the payment scr…",
+        "source": "message",
+        "id": "sensitive_aadhaar",
+        "group": "Personal data",
+        "state": "warning",
+        "label": "Aadhaar details requested",
+        "detail": "The message asks for aadhaar details before any verified hiring step. Identity documents are the raw material for loans and accounts opened in the student’s name."
+      },
+      {
+        "weight": 3,
+        "evidence": "…ining. Send a photo of your Aadhaar card and PAN card along with the payment screenshot. If paymen…",
+        "source": "message",
+        "id": "sensitive_pan",
+        "group": "Personal data",
+        "state": "warning",
+        "label": "PAN details requested",
+        "detail": "The message asks for pan details before any verified hiring step. Identity documents are the raw material for loans and accounts opened in the student’s name."
+      },
+      {
+        "weight": 4,
+        "evidence": "Same UPI ID: nexora.hr@ybl · 53% of the wording matches",
+        "source": "case log",
+        "id": "linked_cases",
+        "group": "Related cases",
+        "state": "warning",
+        "label": "Same sender details as an offer under a different company name",
+        "detail": "Nexora Technologies (rated high risk): Same UPI ID: nexora.hr@ybl, 53% of the wording matches. One offer under a new company name using the same payment handle is the pattern this tool exists to catch. The closest match shares same upi id: nexora.hr@ybl and 53% of the wording matches."
+      }
+    ],
+    "related": [
+      {
+        "caseId": "OP-SMPL1",
+        "company": "Nexora Technologies",
+        "role": "Web Development Intern",
+        "level": "high",
+        "createdAt": "2026-12-18T11:20:00+05:30",
+        "isSample": true,
+        "reasons": [
+          {
+            "type": "upi",
+            "weight": 4,
+            "label": "Same UPI ID: nexora.hr@ybl"
+          },
+          {
+            "type": "template",
+            "weight": 3,
+            "label": "53% of the wording matches"
+          }
+        ],
+        "similarity": 53,
+        "differentCompany": true,
+        "strength": 7
+      }
+    ],
+    "score": 25,
+    "level": "high",
+    "counts": {
+      "verified": 0,
+      "warnings": 8,
+      "unknown": 3
+    },
+    "languages": [
+      "English"
+    ],
+    "ai": {
+      "available": false,
+      "model": "",
+      "reason": "sample",
+      "filled": [],
+      "notes": []
+    }
+  },
+  {
+    "id": "OP-SMPL3",
+    "createdAt": "2026-12-23T09:40:00+05:30",
+    "isSample": true,
+    "kind": "text",
+    "text": "From: Zoho Recruiting <internships@zoho.com>\nSubject: Your internship application - interview slot\n\nDear Candidate,\n\nThank you for applying. We have shortlisted you for the Software Development Intern role at Zoho Corporation.\nStipend: Rs 30,000 per month. Duration: 6 months, based at Chennai.\n\nWe charge no registration fee at any stage of our hiring. The next step is a technical interview, and our team will share the schedule from this email address.\nPlease reply with your preferred interview slot this week.\n\nRegards,\nPriya N\nTalent Acquisition, Zoho Corporation\nCareers: https://www.zoho.com/careers/",
+    "input": {
+      "company": "Zoho Corporation",
+      "website": "https://www.zoho.com/careers/"
+    },
+    "extracted": {
+      "company": "Zoho Corporation",
+      "companySource": "provided",
+      "recruiterEmail": "internships@zoho.com",
+      "emails": [
+        "internships@zoho.com"
+      ],
+      "upiIds": [],
+      "phones": [],
+      "urls": [
+        "https://www.zoho.com/careers/"
+      ],
+      "website": "https://www.zoho.com/careers/",
+      "role": "Software Development Intern",
+      "stipend": {
+        "amount": 30000,
+        "label": "₹30,000 per month"
+      },
+      "deadline": {
+        "text": "",
+        "minutes": null
+      },
+      "payment": {
+        "mentionsFee": true,
+        "feeNegated": true,
+        "conditional": [],
+        "refundable": false,
+        "amounts": [
+          {
+            "value": 30000,
+            "raw": "Rs 30,000"
+          }
+        ],
+        "upiIds": [],
+        "feeTerms": [
+          "registration fee"
+        ],
+        "feeEvidence": "…n: 6 months, based at Chennai. We charge no registration fee at any stage of our hiring. The next step is…",
+        "negationEvidence": "…tion: 6 months, based at Chennai. We charge no registration fee at any stage of our hiring. The next step is…"
+      },
+      "sensitive": [],
+      "urgency": [],
+      "threats": [],
+      "identifiers": {
+        "cin": [],
+        "gstin": []
+      },
+      "languages": [
+        "English"
+      ],
+      "textLength": 608,
+      "hasOfferStructure": true,
+      "freeMail": false
+    },
+    "checks": {
+      "site": {
+        "url": "https://www.zoho.com/careers/",
+        "finalUrl": "https://www.zoho.com/careers/",
+        "host": "zoho.com",
+        "finalHost": "zoho.com",
+        "ok": true,
+        "status": 200,
+        "title": "Zoho Corporation | Careers",
+        "redirected": false,
+        "error": null,
+        "domain": {
+          "domain": "zoho.com",
+          "ageDays": 8386,
+          "registeredAt": "2004-01-16T19:05:15.000Z",
+          "registrar": "MarkMonitor Inc.",
+          "mx": true,
+          "rdapStatus": "ok"
+        }
+      },
+      "email": {
+        "domain": "zoho.com",
+        "matchesCompany": true,
+        "lookalike": false,
+        "mx": true,
+        "ageDays": 8386
+      },
+      "careers": {
+        "links": [
+          {
+            "url": "https://careers.zohocorp.com/candidateportal?register=true",
+            "text": "REGISTER HERE"
+          }
+        ],
+        "roleCheck": {
+          "hits": [],
+          "tokens": [
+            "software",
+            "development"
+          ],
+          "ok": false
+        },
+        "fromSubmitted": true,
+        "page": {
+          "url": "https://www.zoho.com/careers/",
+          "ok": true,
+          "title": "Zoho Corporation | Careers",
+          "status": 200,
+          "submitted": true
+        }
+      },
+      "cin": null,
+      "gstin": null
+    },
+    "findings": [
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "registry",
+        "id": "company_registry",
+        "group": "Company",
+        "state": "could_not_check",
+        "label": "Company registration",
+        "detail": "No free company-registry (MCA) lookup is available to this build, so the registration is not confirmed either way. If the offer shows a CIN or GSTIN, check the number on mca.gov.in or gst.gov.in before you pay anything."
+      },
+      {
+        "weight": 0,
+        "evidence": "Zoho Corporation | Careers",
+        "source": "website",
+        "id": "website_loads",
+        "group": "Website",
+        "state": "verified",
+        "label": "Website responds",
+        "detail": "The submitted website loaded (HTTP 200) at https://www.zoho.com/careers/."
+      },
+      {
+        "weight": 0,
+        "evidence": "Zoho Corporation | Careers",
+        "source": "website",
+        "id": "company_on_site",
+        "group": "Website",
+        "state": "verified",
+        "label": "Website mentions the company name",
+        "detail": "The page text mentions “zoho”, matching the name in the offer."
+      },
+      {
+        "weight": 0,
+        "evidence": "zoho.com registered 2004-01-16",
+        "source": "domain registry",
+        "id": "domain_aged",
+        "group": "Website",
+        "state": "verified",
+        "label": "Domain registered 22 years ago",
+        "detail": "The domain zoho.com has been registered since Jan 2004."
+      },
+      {
+        "weight": 0,
+        "evidence": "https://www.zoho.com/careers/",
+        "source": "website",
+        "id": "careers_page",
+        "group": "Website",
+        "state": "verified",
+        "label": "Submitted page is the careers page",
+        "detail": "The link given is already the company’s careers page (https://www.zoho.com/careers/)."
+      },
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "website",
+        "id": "role_not_listed",
+        "group": "Website",
+        "state": "could_not_check",
+        "label": "This role is not on the careers page",
+        "detail": "The careers page does not mention Software Development Intern. Many companies hire interns through campus drives without posting each role, so this is a gap to confirm rather than a warning sign."
+      },
+      {
+        "weight": 0,
+        "evidence": "internships@zoho.com",
+        "source": "email",
+        "id": "email_on_company_domain",
+        "group": "Recruiter",
+        "state": "verified",
+        "label": "Recruiter email is on the company’s domain",
+        "detail": "internships@zoho.com uses zoho.com, the same domain as the company website."
+      },
+      {
+        "weight": 0,
+        "evidence": "zoho.com MX records found",
+        "source": "DNS",
+        "id": "email_mx_ok",
+        "group": "Recruiter",
+        "state": "verified",
+        "label": "Email domain can receive mail",
+        "detail": "zoho.com has working mail servers, so the address is at least deliverable."
+      },
+      {
+        "weight": 0,
+        "evidence": "…tion: 6 months, based at Chennai. We charge no registration fee at any stage of our hiring. The next step is…",
+        "source": "message",
+        "id": "no_fee_stated",
+        "group": "Payment",
+        "state": "verified",
+        "label": "The message says no fee is charged",
+        "detail": "It states that no fee is taken at this stage, which is what a real employer says. Keep it in mind if a later message asks for money."
+      },
+      {
+        "weight": 0,
+        "evidence": "",
+        "source": "message",
+        "id": "no_urgency",
+        "group": "Pressure",
+        "state": "verified",
+        "label": "No time pressure in the message",
+        "detail": "Nothing here sets a short deadline or pushes for an immediate reply."
+      }
+    ],
+    "related": [],
+    "score": 0,
+    "level": "clear",
+    "counts": {
+      "verified": 8,
+      "warnings": 0,
+      "unknown": 2
+    },
+    "languages": [
+      "English"
+    ],
+    "ai": {
+      "available": false,
+      "model": "",
+      "reason": "sample",
+      "filled": [],
+      "notes": []
+    }
+  }
+]

@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const [id, out, w = '1440', h = '1000'] = process.argv.slice(2);
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: Number(w), height: Number(h), deviceScaleFactor: 2 });
+await page.goto(`http://localhost:3000/case/${id}`, { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 600));
+await page.screenshot({ path: out, fullPage: false });
+console.log(out, await page.$eval('.verdict h1', (e) => e.textContent.trim()));
+await browser.close();

@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const [out, w, h] = process.argv.slice(2);
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: Number(w), height: Number(h), deviceScaleFactor: 2 });
+await page.goto('http://localhost:3000/', { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 900));
+await page.screenshot({ path: out, fullPage: false });
+const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+console.log(out, 'overflowPx', overflow);
+await browser.close();
